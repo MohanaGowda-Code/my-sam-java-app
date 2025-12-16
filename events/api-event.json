@@ -1,0 +1,11 @@
+{
+  "resource": "/{proxy+}",
+  "path": "/api",
+  "httpMethod": "GET",
+  "headers": {},
+  "queryStringParameters": {},
+  "pathParameters": {},
+  "stageVariables": {},
+  "body": null,
+  "isBase64Encoded": false
+}

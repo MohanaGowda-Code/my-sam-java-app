@@ -1,0 +1,27 @@
+# AWS SAM build artifacts
+.aws-sam/
+
+# Java build artifacts
+target/
+*.class
+*.jar
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Local environment files
+.env
+*.env
+
+# SAM configuration (optional)
+samconfig.toml
+
+# macOS files
+.DS_Store
+
+# Logs and test coverage
+*.log
+coverage/

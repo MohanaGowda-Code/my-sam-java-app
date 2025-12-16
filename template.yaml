@@ -1,0 +1,98 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: My SAM Java App - Full Stack Example
+
+Globals:
+  Function:
+    Runtime: java17
+    Timeout: 30
+    MemorySize: 512
+
+Resources:
+
+  # API Gateway + HelloWorld Lambda
+  HelloWorldFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: com.example.lambda.HelloWorldHandler::handleRequest
+      CodeUri: HelloWorldFunction
+      Events:
+        ApiHello:
+          Type: Api
+          Properties:
+            Path: /hello
+            Method: GET
+
+  # S3 Bucket
+  MyTestBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: my-test-bucket
+
+  # S3Processor Lambda
+  S3ProcessorFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: com.example.lambda.S3ProcessorHandler::handleRequest
+      CodeUri: S3ProcessorFunction
+      Events:
+        S3Upload:
+          Type: S3
+          Properties:
+            Bucket: !Ref MyTestBucket
+            Events: s3:ObjectCreated:*
+
+  ApiGatewayFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: com.example.lambda.ApiGatewayHandler::handleRequest
+      CodeUri: ApiGatewayFunction
+      MemorySize: 512
+      Timeout: 10
+      Events:
+        ApiEvent:
+          Type: Api
+          Properties:
+            Path: /api
+            Method: any
+
+  # SNS Topic
+  MySnsTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: MyTestTopic
+
+  SNSEventLambdaFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: com.example.lambda.SNSHandler::handleRequest
+      CodeUri: SNSEventLambdaFunction
+      MemorySize: 512
+      Timeout: 10
+      Events:
+        SNSTopicEvent:
+          Type: SNS
+          Properties:
+            Topic: !Ref MySNSTopic
+
+  DynamicDBFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: com.example.lambda.DynamicDBHandler::handleRequest
+      CodeUri: DynamicDBFunction
+      Runtime: java17
+      Timeout: 10
+      MemorySize: 512
+      Environment:
+        Variables:
+          DB_URI: mongodb://host.docker.internal:27017
+          ENV: local
+
+Outputs:
+  HelloWorldApi:
+    Description: "API Gateway endpoint URL for HelloWorld"
+    Value: !Sub "http://localhost:3000/hello"
+  S3BucketName:
+    Value: !Ref MyTestBucket
+  SnsTopicArn:
+    Value: !Ref MySnsTopic

@@ -1,0 +1,15 @@
+{
+  "Records": [
+    {
+      "EventSource": "aws:sns",
+      "EventVersion": "1.0",
+      "EventSubscriptionArn": "arn:aws:sns:us-east-1:123456789012:my-local-sns-topic",
+      "Sns": {
+        "Message": "Hello from local SNS!",
+        "MessageAttributes": {},
+        "TopicArn": "arn:aws:sns:us-east-1:123456789012:my-local-sns-topic",
+        "Type": "Notification"
+      }
+    }
+  ]
+}
